@@ -1,0 +1,51 @@
+# configs/default.yaml
+# Default hyperparameters for O-GRPO training.
+# All values can be overridden via CLI flags in scripts/train.py.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Model
+# ─────────────────────────────────────────────────────────────────────────────
+model_id: "Qwen/Qwen2.5-1.5B-Instruct"
+hidden_dim: 1536           # Model hidden dimension (Qwen2.5-1.5B = 1536)
+load_in_4bit: true         # Use bitsandbytes NF4 quantization
+
+# ─────────────────────────────────────────────────────────────────────────────
+# LoRA
+# ─────────────────────────────────────────────────────────────────────────────
+lora_rank: 16
+lora_alpha: 32
+target_modules:
+  - "down_proj"
+lora_dropout: 0.05
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Orthogonal Optimizer
+# ─────────────────────────────────────────────────────────────────────────────
+lr: 2.0e-5                 # SGD learning rate for parameter updates
+oja_lr: 1.0e-3             # Oja's rule learning rate for subspace update
+proj_rank: 16              # Rank of the orthogonal projection subspace
+
+# ─────────────────────────────────────────────────────────────────────────────
+# GRPO Training
+# ─────────────────────────────────────────────────────────────────────────────
+max_steps: 100
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 4
+num_generations: 4          # Rollout samples per prompt
+logging_steps: 1
+
+# AMP is disabled; dtype management is done manually for GPU compatibility
+bf16: false
+fp16: false
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Dataset
+# ─────────────────────────────────────────────────────────────────────────────
+dataset_id: "AI-MO/NuminaMath-CoT"
+num_samples: 500
+seed: 42
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Output
+# ─────────────────────────────────────────────────────────────────────────────
+output_dir: "./ogrpo_outputs"

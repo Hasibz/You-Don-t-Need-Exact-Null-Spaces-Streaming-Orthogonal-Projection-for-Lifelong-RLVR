@@ -1,0 +1,19 @@
+# Core ML
+torch>=2.0.0
+transformers>=4.40.0
+accelerate>=0.29.0
+peft>=0.10.0
+trl>=0.8.6
+datasets>=2.18.0
+
+# Quantization
+bitsandbytes>=0.43.0
+
+# Experiment tracking (optional)
+wandb>=0.16.0
+
+# Config
+pyyaml>=6.0
+
+# Dev / testing
+pytest>=7.4.0
